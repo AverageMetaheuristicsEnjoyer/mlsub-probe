@@ -27,7 +27,8 @@ PY
 
 SSH_OPTS=(-i "$WORK/id_cloudru" -o BatchMode=yes -o IdentitiesOnly=yes
   -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$WORK/known_hosts"
-  -o ConnectTimeout=30 -o ServerAliveInterval=30 -o ServerAliveCountMax=10)
+  -o ConnectTimeout=30 -o ServerAliveInterval=30 -o ServerAliveCountMax=10
+  -o ControlMaster=auto -o ControlPath="$WORK/cm-%r@%h:%p" -o ControlPersist=600)
 SSH=(ssh "${SSH_OPTS[@]}" "$USER@$HOST")
 
 remote() { "${SSH[@]}" "$@"; }
